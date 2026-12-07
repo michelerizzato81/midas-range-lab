@@ -7,7 +7,7 @@ RangeLab is a distinct Trading & Financial Markets research tool for exploring t
 
 - [Interactive synthetic demo](https://michelerizzato81.github.io/midas-range-lab/docs/)
 - [52-second demonstration video (MP4)](https://michelerizzato81.github.io/midas-range-lab/video/MIDAS_RangeLab_Demo.mp4)
-- [Demo video on X — recorded submission link](https://x.com/michelerizzato_/status/2129806231779037191)
+- [52-second submitted demo video on X](https://x.com/michelerizzato_/status/2129806231779037191)
 
 ## Run
 Python 3 standard library:
@@ -56,7 +56,7 @@ Imported data are labeled imported_unverified unless explicitly synthetic. A loc
 
 ## Demonstration video
 
-The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. The MP4 is publicly hosted and checksum-verified. The X link recorded in the submission draft is listed above. Verify public accessibility before submission. See VIDEO_TEST_SUMMARY.json.
+The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. The MP4 is publicly hosted and checksum-verified. The public X post is listed above; its embed, the interactive demo and the MP4 all returned HTTP 200 on 7 December 2026. The existing entry was submitted that day, and Superteam Earn confirmed receipt. Judging is pending; receipt is not a prize or eligibility decision. See VIDEO_TEST_SUMMARY.json.
 
 
 ## Authenticated gateway replay
@@ -75,4 +75,4 @@ python3 range_gateway_run.py --gateway-socket /path/to/private-state/gateway.soc
 
 By default the replay is hypothetical, using 10,000 quote-token units and a range of ±10% around the first completed close. Supply both --lower and --upper to change the bounds. No fee prediction or financial recommendation. An optional --private-output NEW_FILE.json writes the full local replay; don't publish raw provider data without checking redistribution rights. The synthetic browser demo remains offline and distinct from live evidence.
 
-A real authenticated test on 7 December passed with 27 completed candles and equal entry capital. This is not a claim that the specific subscription tier was independently verified. No submission is claimed by this commit.
+A real authenticated test on 7 December passed with 27 completed candles and equal entry capital. This is not a claim that the specific subscription tier was independently verified. The entry was submitted on 7 December 2026; the authenticated test remains a separately recorded integration result.
