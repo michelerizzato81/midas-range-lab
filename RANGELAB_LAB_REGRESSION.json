@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T14:08:39.744710+00:00",
+  "status": "lab_branch_candidate",
+  "base_commit": "6a0ae20721789656dafd5391e859e960cdcf4cb2",
+  "offline_tests_passed": 48,
+  "public_integration_passed": true,
+  "public_candles": 11,
+  "finalized_slot": 478595918,
+  "analyst_verified": false,
+  "files": {
+    "range_lab.py": "bf35ce0658d9a2f08ea38765c5ed4844b866b4c2982f4ecac71519d0cc9eec4f",
+    "range_live_candidate.py": "b382e823b4bc97aa247a95d70d19d571d516278cc6c252787aaf799103c3f279",
+    "test_range_live_candidate.py": "85a7299d849895061d4d864e47f30b3632d44738567e0fba8eb9cc9fae15613b",
+    "RANGELAB_LIVE_CANDIDATE_TEST.json": "d20fce4e98c09691d1557b4a3f3dc88c70fd67ee5c08aabad26b1692420a5543",
+    "FULL_REGRESSION_TESTS.txt": "0cc9d1ec551809fbe2e00147f352bd26c68db163d549028e79cf59ae2c539c8c"
+  }
+}

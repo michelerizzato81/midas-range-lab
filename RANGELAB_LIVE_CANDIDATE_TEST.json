@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-07T13:00:43.379058+00:00",
+  "provider": "public",
+  "analyst_plan_verified": false,
+  "production_modified": false,
+  "passed": true,
+  "finalized_slot": 478595918,
+  "complete_candles": 11,
+  "engine_mode": "imported_unverified",
+  "benchmark_equal_at_entry": true,
+  "scenario": "hypothetical",
+  "requests": [
+    {
+      "endpoint": "top_pools",
+      "http": 200,
+      "response_sha256": "e90bf47ef8278b187c26ca758401ffd2f33622dd0a387a35ed939ad71e5ebbf3"
+    },
+    {
+      "endpoint": "pool_metadata",
+      "http": 200,
+      "response_sha256": "e7d42fb4633f596928855a25385be968ee7b3595791f719109f4757e9f6cf093"
+    },
+    {
+      "endpoint": "hourly_ohlcv",
+      "http": 200,
+      "response_sha256": "dcad2832dec0d09c608960d051ab29fb38552c560c8a9cceec737030d3ad81a2"
+    },
+    {
+      "endpoint": "solana_getAccountInfo",
+      "http": 200,
+      "response_sha256": "e2b11ac41a93b5be0a3354f28da18aa2c37c6b834bcf10ed267cb73df7aecb03"
+    }
+  ],
+  "authenticated_pro_request_attempted": false
+}
