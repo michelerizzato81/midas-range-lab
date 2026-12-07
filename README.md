@@ -3,6 +3,11 @@ Local candidate v0.1 — 6 December 2026.
 
 RangeLab is a distinct Trading & Financial Markets research tool for exploring the mark-to-market risk of hypothetical, fixed concentrated-liquidity ranges on Solana. It compares model LP value with a passive benchmark formed from exactly the same initial base and quote holdings. It is not a DEX execution engine, an actual position reconstruction or a recommendation about which range to choose.
 
+## Public demonstration
+
+- [Interactive synthetic demo](https://michelerizzato81.github.io/midas-range-lab/docs/)
+- [52-second demonstration video](https://michelerizzato81.github.io/midas-range-lab/video/MIDAS_RangeLab_Demo.mp4)
+
 ## Run
 Python 3 standard library:
 
@@ -50,4 +55,4 @@ Imported data are labeled imported_unverified unless explicitly synthetic. A loc
 
 ## Demonstration video
 
-The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. It has not been published on a public video platform. See VIDEO_TEST_SUMMARY.json.
+The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. The MP4 is publicly hosted and checksum-verified; contest-platform video publication remains pending. See VIDEO_TEST_SUMMARY.json.
