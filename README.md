@@ -1,12 +1,13 @@
 # MIDAS | RangeLab
-Local candidate v0.1 — 6 December 2026.
+Review candidate v0.2 — 7 December 2026.
 
 RangeLab is a distinct Trading & Financial Markets research tool for exploring the mark-to-market risk of hypothetical, fixed concentrated-liquidity ranges on Solana. It compares model LP value with a passive benchmark formed from exactly the same initial base and quote holdings. It is not a DEX execution engine, an actual position reconstruction or a recommendation about which range to choose.
 
 ## Public demonstration
 
 - [Interactive synthetic demo](https://michelerizzato81.github.io/midas-range-lab/docs/)
-- [52-second demonstration video](https://michelerizzato81.github.io/midas-range-lab/video/MIDAS_RangeLab_Demo.mp4)
+- [52-second demonstration video (MP4)](https://michelerizzato81.github.io/midas-range-lab/video/MIDAS_RangeLab_Demo.mp4)
+- [Demo video on X — recorded submission link](https://x.com/michelerizzato_/status/2129806231779037191)
 
 ## Run
 Python 3 standard library:
@@ -29,7 +30,7 @@ The candidate validates a provider bundle containing hourly pool OHLCV in quote-
 - https://docs.coingecko.com/reference/pool-ohlcv-contract-address
 - https://docs.coingecko.com/reference/pool-address
 
-The inputs determine the entire risk replay. Pair metadata must match both sources. CoinGecko data attribution is included in the demo; all demo values are synthetic. Request execution, live credentials and shared-gateway activation remain pending organizer confirmation. No real API call has been made by this candidate.
+The inputs determine the entire risk replay. Pair metadata must match both sources. CoinGecko data attribution is included in the demo; all demo values are synthetic. A bounded public transport and an authenticated private gateway adapter are now implemented and tested. The latter uses an operator-provided authorized key only on the backend, never in the browser or repository. See the integration instructions below.
 
 ## How Solana is used
 The provider-bundle validator requires matching pool metadata and a finalized getAccountInfo response:
@@ -42,10 +43,10 @@ A local bundle with the same schema as fixture() can be analyzed:
 
     python3 range_lab.py --input BUNDLE.json --capital 10000 --lower 90 --upper 110
 
-Imported data are labeled imported_unverified unless explicitly synthetic. A local file cannot prove provider provenance or authentication. Neither live retrieval nor transaction execution is enabled by this release.
+Imported data are labeled imported_unverified unless explicitly synthetic. A local file cannot prove provider provenance or authentication. Live retrieval is now available through the explicitly selected local adapters. Transaction execution is not implemented.
 
 ## Validation
-33 unit tests passed on EFESTO. All three interactive scenarios were tested in Chrome at 1280 × 1000 and 390 × 844; displayed values matched the actual engine output and no horizontal overflow was measured. Browser evidence is recorded in BROWSER_TEST_SUMMARY.json. The release includes the actual simulation engine, test suite and generated synthetic browser demo. Separate live integration checks are outstanding. No claim of contest acceptance. No purchase, signing, transfer, trading or funds at risk. Built independently during the hackathon, starting 6 December 2026.
+51 unit tests passed on EFESTO on 7 December (33 original, 15 public transport, 3 gateway adapter). All three interactive scenarios were tested in Chrome at 1280 × 1000 and 390 × 844; displayed values matched the actual engine output and no horizontal overflow was measured. Browser evidence is recorded in BROWSER_TEST_SUMMARY.json. The release includes the actual simulation engine, test suite and generated synthetic browser demo. A real authenticated gateway replay passed with 27 complete hourly bars, finalized slot 478645629, and equal initial capital. See REVIEW_RANGE_LIVE_TEST.json; model evidence remains imported_unverified. No claim of contest acceptance. No purchase, signing, transfer, trading or funds at risk. Built independently during the hackathon, starting 6 December 2026.
 
 ## Screenshots
 
@@ -55,4 +56,23 @@ Imported data are labeled imported_unverified unless explicitly synthetic. A loc
 
 ## Demonstration video
 
-The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. The MP4 is publicly hosted and checksum-verified; contest-platform video publication remains pending. See VIDEO_TEST_SUMMARY.json.
+The included 52-second H.264 video at video/MIDAS_RangeLab_Demo.mp4 shows a tested browser screenshot and figures calculated by the synthetic engine. Full video decoding completed without errors. The MP4 is publicly hosted and checksum-verified. The X link recorded in the submission draft is listed above. Verify public accessibility before submission. See VIDEO_TEST_SUMMARY.json.
+
+
+## Authenticated gateway replay
+
+Python 3.10+ standard library. Use only a key independently authorized for your project, stored in a mode-0600 file. No credential is distributed with this code. Data by CoinGecko API. The common gateway is private, with a persistent local quota ledger and a bounded session; it is not a public HTTP proxy.
+
+In one terminal:
+```sh
+python3 backend/run_gateway.py --authorized-key-file /path/to/private-key --state-dir /path/to/private-state --confirm-authorized
+```
+
+In another, provide a valid public Solana pool address from the relevant pool listing:
+```sh
+python3 range_gateway_run.py --gateway-socket /path/to/private-state/gateway.sock --pool PUBLIC_POOL_ADDRESS
+```
+
+By default the replay is hypothetical, using 10,000 quote-token units and a range of ±10% around the first completed close. Supply both --lower and --upper to change the bounds. No fee prediction or financial recommendation. An optional --private-output NEW_FILE.json writes the full local replay; don't publish raw provider data without checking redistribution rights. The synthetic browser demo remains offline and distinct from live evidence.
+
+A real authenticated test on 7 December passed with 27 completed candles and equal entry capital. This is not a claim that the specific subscription tier was independently verified. No submission is claimed by this commit.

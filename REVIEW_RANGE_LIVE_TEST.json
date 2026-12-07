@@ -1,0 +1,14 @@
+{
+  "scope": "actual published-adapter candidate; authenticated shared gateway and finalized public RPC",
+  "passed": true,
+  "utc": "2026-12-07T15:57:01.864437+00:00",
+  "analyst_plan_independently_verified": false,
+  "complete_candles": 27,
+  "finalized_slot": 478645629,
+  "equal_initial_capital": true,
+  "mode": "imported_unverified",
+  "hypothetical_only": true,
+  "adapter": "range_gateway_run.py",
+  "gateway_stopped": true,
+  "new_provider_calls": 3
+}
