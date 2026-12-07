@@ -1,0 +1,43 @@
+{
+  "browser": "isolated Chrome headless",
+  "results": [
+    {
+      "viewport": [
+        1280,
+        1000
+      ],
+      "no_horizontal_overflow": true,
+      "scenarios_checked": 3,
+      "mode": "synthetic"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "no_horizontal_overflow": true,
+      "scenarios_checked": 3,
+      "mode": "synthetic"
+    }
+  ],
+  "mode": "synthetic",
+  "live_api_tested": false,
+  "screenshots": [
+    {
+      "file": "screenshots/desktop.png",
+      "viewport": [
+        1280,
+        1000
+      ],
+      "sha256": "8f4c5a926df3bd7e2370e767fc85bdcb3ed10bdc8538abfdb17d32d8903cab34"
+    },
+    {
+      "file": "screenshots/mobile.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "sha256": "2bbd1bb9a01b84869095e6a8b3b3652d0e989a522f8098ee277f02b89d5eca6c"
+    }
+  ]
+}

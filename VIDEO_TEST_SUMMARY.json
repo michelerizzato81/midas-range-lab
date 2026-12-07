@@ -1,0 +1,11 @@
+{
+  "file": "video/MIDAS_RangeLab_Demo.mp4",
+  "duration_seconds": 52,
+  "video_codec": "h264",
+  "width": 1600,
+  "height": 900,
+  "mode": "synthetic engine replay and tested browser screenshot",
+  "sha256": "c3475269ab66257600074456fdfc96a54a9f3a0c94b929be13f2198af0097c89",
+  "decoded_without_error": true,
+  "public_url": null
+}
