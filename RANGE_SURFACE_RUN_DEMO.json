@@ -1,0 +1,15 @@
+{
+  "mode": "synthetic",
+  "complete_candles": 18,
+  "calibration_closes": 12,
+  "holdout_later_closes": 6,
+  "offset_candidates": 289,
+  "exposure_candidates": 99,
+  "candidate_evaluations_including_holdout": 400,
+  "oracle_checks_passed": 4108,
+  "maximum_absolute_report_metric_error": "4.999579392818347337462552470881236719223051448541794490821041851275609798828828816757564552E-9",
+  "absolute_tolerance": "1.01E-8",
+  "all_checks_passed": true,
+  "scope": "Hypothetical fixed continuous CL; new entry at holdout anchor. No price forecast, fees, trading or actual DEX position reconstruction. Imported evidence is unverified.",
+  "provider_access": "synthetic_only"
+}

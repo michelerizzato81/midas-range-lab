@@ -5,6 +5,28 @@ RangeLab is a distinct Trading & Financial Markets research tool for exploring t
 
 ## v0.3 — supplemental risk surface and reproducibility review (9 December 2026)
 
+### One-shot operational v0.3 review
+
+The new runner connects both parametric surfaces to one explicitly authorized, bounded data acquisition and independently checks the piecewise LP value formula at 100-digit decimal precision. It makes no financial decision or trade.
+
+```sh
+python3 range_surface_run.py --demo
+python3 -m unittest discover -v
+```
+
+90 offline tests passed (75 existing + 15 integration tests). [Synthetic operational report](RANGE_SURFACE_RUN_DEMO.json): 289 offset cases and 99 exposure-controlled cases, plus 12 holdout evaluations, for 400 evaluations and 4,108 numerical/count checks. The injected integration test with 27 synthetic decimal-price candles also passes. The earlier independent synthetic audit remains byte-for-byte reproducible. Different geometries may overlap, so evaluation counts are not counts of unique positions.
+
+For a separate authorized live review, use an **already running approved private gateway and its existing cumulative ledger**, the exact pool, and a new private report in an existing operator-owned 0700 directory:
+
+```sh
+python3 range_surface_run.py --gateway-socket /path/to/private-state/gateway.sock --pool PUBLIC_POOL_ADDRESS --private-output /path/to/private-state/range-surface.json
+```
+
+For a privately retained provider bundle, use `--input PRIVATE_BUNDLE.json --private-output /path/to/private-state/range-surface.json` instead. Imported evidence remains unverified. No more than two gateway market requests and one fixed finalized read-only RPC request are required for an acquisition, irrespective of the grid size. No automatic retry or fallback; paused gateway, invalid scope, local cutoff, malformed candle sequence and orientation mismatch fail closed. No changes to the gateway limits, credentials, cumulative ledger or cutoff (31 December 2026, 00:00 in Italy). Private reports contain calculated values and must not be published without redistribution rights.
+
+**The new path has been tested with injected sources, not newly executed against the live provider.** The 27 completed real candles recorded on 7 December belong to the earlier v0.2 integration; the raw data were not recovered for the v0.3 audit. No live performance, independently verified pool type, fee forecast or production execution claim.
+
+
 **[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581724463763948)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
 
 This additive research extension preserves the v0.2 simulator and the original demo. It introduces two parameterizations: a grid of 289 lower/upper offsets and a 99-point exposure-controlled grid. At fixed initial base-value exposure, the passive benchmark holdings are identical across efficiency levels. The chronological holdout reopens the preselected relative rule at the calibration anchor; it is not a continuation of an existing absolute range.
