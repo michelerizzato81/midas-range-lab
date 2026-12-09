@@ -5,6 +5,23 @@ RangeLab is a distinct Trading & Financial Markets research tool for exploring t
 
 ## v0.3 — supplemental risk surface and reproducibility review (9 December 2026)
 
+### Interactive browser laboratory
+
+**[Open RangeLab Interactive](https://michelerizzato81.github.io/midas-range-lab/docs/interactive.html)** — self-contained offline synthetic demonstration; no setup, API key, wallet or network request.
+
+Choose one of five synthetic paths, capital, the chronological split, and either fixed initial base exposure/entry efficiency or independent lower/upper offsets. The page calculates matched LP/passive value charts, a clickable calibration risk map (99 exposure-controlled or 289 offset combinations), a projected three-objective Pareto front, and a training-only low-shortfall rule replayed at a fresh entry on the strictly later closes. For fixed exposure, compare efficiencies within one exposure row. Offset-mode candidates can have different starting exposure. Manual adjustments are exploratory, not out-of-sample selection.
+
+The browser implementation is a bounded double-precision approximation, not a replacement for the Decimal engine. [Numeric audit](INTERACTIVE_NUMERIC_AUDIT.json): 7,960 evaluations, 105,640 metric checks, 440 selection/Pareto/no-lookahead checks and nine invalid-input checks across five synthetic paths, two capital values and two chronological splits. Maximum absolute observed metric error approximately 5.013e-9, tolerance 1e-7. [Browser audit](INTERACTIVE_BROWSER_AUDIT.json): 44 interaction/layout checks across measured 1440 × 1000 and 390 × 844 content viewports, no horizontal page overflow or network resources.
+
+```sh
+python3 build_interactive.py
+node test_interactive_engine.js
+python3 test_interactive_browser.py --chrome /path/to/chrome
+```
+
+The interactive page and its tests require no live data; the existing gateway and its authorization limits are unchanged. The new browser audit and numerical comparison ran on macOS with Python 3.9 for the offline Decimal core and Node 24. The complete gateway regression suite requires Python 3.10+ and was not repeated under Python 3.9. The original 90-test supported-runtime result is historical and remains separate. No live performance, fee forecast, or trading recommendation.
+
+
 ### One-shot operational v0.3 review
 
 The new runner connects both parametric surfaces to one explicitly authorized, bounded data acquisition and independently checks the piecewise LP value formula at 100-digit decimal precision. It makes no financial decision or trade.

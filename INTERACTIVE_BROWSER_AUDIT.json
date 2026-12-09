@@ -1,0 +1,25 @@
+{
+  "scope": "actual generated offline page; two measured viewports; synthetic only",
+  "checks_passed": 44,
+  "viewports": [
+    {
+      "checks": 22,
+      "failures": [],
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document_width": 1440
+    },
+    {
+      "checks": 22,
+      "failures": [],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document_width": 390
+    }
+  ],
+  "all_passed": true
+}

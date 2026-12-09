@@ -1,0 +1,12 @@
+{
+  "mode": "synthetic",
+  "scenario_count": 5,
+  "case_count": 20,
+  "candidate_evaluations": 7960,
+  "metric_checks": 105640,
+  "selection_and_no_lookahead_checks": 440,
+  "max_absolute_metric_error": 5.0131347961723804e-9,
+  "absolute_tolerance": 1e-7,
+  "invalid_input_checks": 9,
+  "all_passed": true
+}

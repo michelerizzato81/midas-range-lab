@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MIDAS RangeLab | Interactive CL risk laboratory</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fa;--ink:#172b3a;--sub:#526574;--line:#d5e0e7;--teal:#086c69;--blue:#28578d;--amber:#a0602c;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}main{max-width:1260px;padding:32px 28px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.08;letter-spacing:-.03em}h2{font-size:20px;letter-spacing:-.02em}h3{font-size:16px}a{color:var(--blue)}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--teal);margin-bottom:10px}.intro{max-width:850px;margin:12px 0;color:var(--sub)}.nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 24px}.nav a{font-size:13px}.panel{padding:21px;border:1px solid var(--line);border-radius:13px;background:var(--paper);min-width:0}.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}label{display:block;font-weight:650;font-size:13px;margin:0 0 6px}select,input{font:inherit;color:var(--ink);width:100%;border:1px solid #aebeca;border-radius:6px;padding:9px;background:white;min-width:0}input[type=range]{padding:4px 0;accent-color:var(--teal);border:0}select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #3c8fb0;outline-offset:3px}.muted{color:var(--sub);font-size:13px}.wide{grid-column:span 2}.status{border-left:3px solid var(--teal);padding-left:12px;margin:16px 0 0;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}.metric{border:1px solid var(--line);border-radius:9px;padding:13px;min-width:0;background:white}.metric span{display:block;font-size:12px;color:var(--sub);font-weight:600}.metric strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(17px,2.4vw,25px);overflow-wrap:anywhere;letter-spacing:-.04em;margin-top:4px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.space{margin-top:16px}.section-title{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-bottom:12px}svg{display:block;width:100%;height:auto}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:5px 0 12px}.legend i{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:5px}.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{background:#edf3f7}.heat{width:auto;min-width:100%;border-spacing:3px;border-collapse:separate}.heat td,.heat th{padding:2px;text-align:center;border:0;font-size:11px}.heat button{border:1px solid transparent;width:100%;min-width:42px;padding:9px 5px;border-radius:4px;font:inherit;color:#172b3a;cursor:pointer;background:#e6eef4}.heat button[aria-pressed=true]{border:2px solid #172b3a;box-shadow:0 0 0 1px white}.heat button:hover{border-color:#172b3a}.heatkey{display:inline-block;width:88px;height:9px;border-radius:4px;background:linear-gradient(90deg,#e3f2f1,#e8b179,#c57250)}.smallcaps{font-weight:700;color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:.07em}.chart-note{margin-top:8px}.error{color:#8e3020;font-weight:650}button.action{background:#edf3f7;color:var(--ink);border:1px solid #b8c8d2;padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit}.footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.rule-grid>div{border:1px solid var(--line);border-radius:8px;padding:14px}.rule-grid strong{font-size:22px;display:block}.hidden,[hidden]{display:none!important}@media(max-width:850px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.twocol{grid-template-columns:1fr}}@media(max-width:520px){main{padding:18px 12px}.panel{padding:15px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:12px}.wide{grid-column:span 2}.metric strong{font-size:21px}.rule-grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="eyebrow">MIDAS / RANGELAB / INTERACTIVE v0.3</div>
+<h1>Explore the geometry of<br>concentrated-liquidity risk.</h1>
+<p class="intro">Compare hypothetical fixed liquidity positions with their identical initial passive token holdings. Adjust exposure or range geometry and see the historical replay, calibration trade-offs and strictly later observations.</p>
+<p class="status"><strong>Synthetic scenarios only.</strong> Offline, no wallet, no API key or provider request. Quote-token units are not necessarily USD. Efficiency is theoretical liquidity per capital, not yield.</p>
+<nav class="nav"><a href="risk-surface.html">Original v0.3 validation</a><a href="index.html">Original demo</a><a href="https://github.com/michelerizzato81/midas-range-lab">Source and reproducibility</a><a href="https://michelerizzato81.github.io/midas-reviewer/">MIDAS reviewer</a></nav>
+<section class="panel" aria-labelledby="inputs"><div class="section-title"><h2 id="inputs">01 / Configure the replay</h2><button class="action" id="reset" type="button">Reset example</button></div>
+<div class="controls">
+<div><label for="scenario">Synthetic price path</label><select id="scenario"></select></div>
+<div><label for="capital">Capital (quote units)</label><input id="capital" type="number" min="100" max="1000000" step="100" value="10000"></div>
+<div><label for="mode">Comparison geometry</label><select id="mode"><option value="exposure">Fixed exposure</option><option value="offset">Range offsets</option></select></div>
+<div><label for="split">Calibration closes: <output id="split-value">12</output> / 18</label><input type="range" id="split" min="3" max="16" value="12"></div>
+<div id="exposure-a"><label for="weight">Initial base exposure: <output id="weight-value">50%</output></label><input type="range" id="weight" min="1" max="99" value="50"></div>
+<div id="exposure-b"><label for="eff">Entry liquidity efficiency</label><select id="eff"></select></div>
+<div id="offset-a" hidden><label for="down">Lower offset below entry (%)</label><select id="down"></select></div>
+<div id="offset-b" hidden><label for="up">Upper offset above entry (%)</label><select id="up"></select></div>
+<div class="wide"><label>Selected geometry at calibration entry</label><p id="range-text" class="muted" aria-live="polite"></p></div>
+</div><p id="status" aria-live="polite" class="status"></p></section>
+<div id="results">
+<div class="metrics" aria-label="Manual calibration replay metrics">
+<div class="metric"><span>Terminal LP value</span><strong id="lp"></strong></div>
+<div class="metric"><span>Matched passive holdings</span><strong id="hold"></strong></div>
+<div class="metric"><span>Peak relative shortfall</span><strong id="short"></strong></div>
+<div class="metric"><span>Max close drawdown</span><strong id="dd"></strong></div>
+<div class="metric"><span>Entry efficiency</span><strong id="actual-eff"></strong></div>
+</div>
+<div class="twocol">
+<section class="panel"><div class="section-title"><h2>02 / Manual calibration replay</h2><span id="cal-count" class="muted"></span></div><div class="legend"><span><i style="background:#086c69"></i>LP value</span><span><i style="background:#28578d"></i>Passive holdings</span></div><div id="chart-train"></div><p class="muted chart-note" id="train-note"></p></section>
+<section class="panel"><div class="section-title"><h2>03 / Manual later replay</h2><span id="later-count" class="muted"></span></div><div class="legend"><span><i style="background:#086c69"></i>LP value</span><span><i style="background:#28578d"></i>Passive holdings</span></div><div id="chart-later"></div><p class="muted chart-note" id="later-note"></p></section>
+</div>
+<section class="panel space"><div class="section-title"><h2>04 / Calibration risk map</h2><span class="muted" id="grid-count"></span></div><p class="muted" id="grid-desc"></p><div class="legend"><span class="heatkey"></span><span>Low → high peak relative shortfall (%)</span><span>Choose a cell to inspect its geometry.</span></div><div class="scroll"><table class="heat" id="heat" aria-label="Calibration risk map"></table></div></section>
+<div class="twocol">
+<section class="panel"><div class="section-title"><h2>05 / Pareto trade-offs</h2><span class="muted" id="front-count"></span></div><p class="muted" id="front-desc"></p><div id="pareto-chart"></div><p class="muted">Objectives: minimize peak shortfall and close drawdown; maximize entry efficiency. The plot is a 2D projection of the 3-objective front.</p></section>
+<section class="panel"><h2>06 / Training-only rule</h2><p class="muted" id="rule-desc">Choose minimum calibration peak shortfall; tie-break by lower drawdown, higher efficiency, then grid order. The later data are not used in the choice.</p><div class="rule-grid"><div><span class="smallcaps">Chosen geometry</span><strong id="chosen"></strong><p class="muted" id="chosen-detail"></p></div><div><span class="smallcaps">Later peak shortfall</span><strong id="rule-later"></strong><p class="muted" id="rule-dd"></p></div></div><div class="scroll"><table id="rule-table"><thead><tr><th>Metric</th><th>Calibration</th><th>Later</th></tr></thead><tbody></tbody></table></div><p class="muted chart-note">The rule is descriptive, not advice. At the split the relative rule is reopened using the last calibration close and the same starting capital. This is a new hypothetical position, not continuation of the earlier one.</p></section>
+</div>
+<section class="panel"><h2>Method and limits</h2><p class="intro">The fixed-exposure mode derives bounds using initial base-value fraction w and theoretical efficiency E: lower = P₀(1 − 2(1 − w)/E)²; upper = P₀/(1 − 2w/E)². The offset mode instead fixes two relative offsets and permits different starting exposure. The browser uses bounded double-precision approximations; the Decimal Python implementation is the numerical reference. No fees, liquidity incentives, execution, gas, ticks, slippage, rebalancing, price forecasts or actual DEX-position reconstruction. Peak shortfall and drawdown use completed closes; high/low touches do not measure time outside a range. Manual choices are exploratory and may be influenced by seeing later data. Only the explicit training-only rule excludes later observations from selection.</p><p class="muted">Earlier authenticated CoinGecko/Solana review evidence is documented separately in the repository. This page does not load it, publish provider data or perform a new live validation.</p></section>
+</div>
+<footer class="footer muted">RangeLab • reproducible synthetic research • no trading or investment recommendation.</footer>
+</main>
+<script>/*__ENGINE__*/</script>
+<script>
+"use strict";
+const DATA=/*__FIXTURES__*/;
+const E=RangeInteractive,$=id=>document.getElementById(id);
+const fmt=(x,n=2)=>Number(x).toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>fmt(x)+"%";
+const money=x=>fmt(x);
+const text=(id,s)=>{$(id).textContent=s};
+function options(id,values,selected){$(id).replaceChildren(...values.map(v=>{const o=document.createElement("option");o.value=v[0];o.textContent=v[1];return o;}));$(id).value=selected;}
+options("scenario",Object.entries(DATA).map(([k,v])=>[k,v.label]),"original");
+options("eff",E.EFF.map(x=>[x,x+"×"]),10);
+for(const id of ["down","up"])options(id,E.OFFSETS.map(x=>[x,x+"%"]),10);
+function svg(tag,attrs={},content=""){return "<"+tag+Object.entries(attrs).map(([k,v])=>" "+k+'="'+v+'"').join("")+">"+content+"</"+tag+">";}
+function chart(r){
+ const W=600,H=250,l=64,t=13,w=518,h=204;
+ const v=r.series.flatMap(x=>[x.lp_value,x.hold_value]);let mn=Math.min(...v),mx=Math.max(...v);const pad=Math.max((mx-mn)*.12,mx*.025,1);mn=Math.max(0,mn-pad);mx+=pad;
+ const X=i=>l+i*w/(r.series.length-1),Y=y=>t+h*(mx-y)/(mx-mn);
+ let s="";for(let i=0;i<5;i++){const y=mn+(mx-mn)*i/4;s+=svg("line",{x1:l,y1:Y(y),x2:l+w,y2:Y(y),stroke:"#dce5eb"});s+=svg("text",{x:l-9,y:Y(y)+4,"text-anchor":"end","font-size":11,fill:"#526574"},fmt(y,0));}
+ for(const [key,color] of [["hold_value","#28578d"],["lp_value","#086c69"]])s+=svg("polyline",{points:r.series.map((p,i)=>X(i)+","+Y(p[key])).join(" "),fill:"none",stroke:color,"stroke-width":2.5,"stroke-linejoin":"round"});
+ s+=svg("text",{x:l,y:H-10,"font-size":11,fill:"#526574"},"Entry close");
+ s+=svg("text",{x:l+w,y:H-10,"font-size":11,fill:"#526574","text-anchor":"end"},r.intervals+" later closes");
+ return svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"LP versus matched passive holdings across completed closes"},s);
+}
+function scatter(front,all){
+ const W=600,H=280,l=60,t=18,w=522,h=205,xmax=Math.max(...all.map(x=>x.entry_liquidity_efficiency))*1.07,ymax=Math.max(1,...all.map(x=>x.max_relative_shortfall_pct))*1.08;
+ const X=x=>l+w*x/xmax,Y=y=>t+h*(1-y/ymax);
+ let s="";for(let i=0;i<5;i++){const x=xmax*i/4,y=ymax*i/4;s+=svg("line",{x1:l,y1:Y(y),x2:l+w,y2:Y(y),stroke:"#e2e8ef"});s+=svg("text",{x:l-8,y:Y(y)+4,"text-anchor":"end","font-size":10,fill:"#526574"},fmt(y,1)+"%");s+=svg("text",{x:X(x),y:t+h+16,"text-anchor":"middle","font-size":10,fill:"#526574"},fmt(x,0)+"×");}
+ const keys=new Set(front.map(r=>r.a+":"+r.b));
+ for(const r of all){const is=keys.has(r.a+":"+r.b);s+=svg("circle",{cx:X(r.entry_liquidity_efficiency),cy:Y(r.max_relative_shortfall_pct),r:is?4:2.6,fill:is?"#086c69":"#aebeca",opacity:is?1:.6},svg("title",{},fmt(r.entry_liquidity_efficiency)+"× / "+pct(r.max_relative_shortfall_pct)+" / drawdown "+pct(r.max_close_drawdown_pct)));}
+ s+=svg("text",{x:l+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:"#526574"},"Theoretical entry efficiency");
+ return svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Pareto front in teal projected on efficiency and shortfall axes"},s);
+}
+function makeHeat(r,mode,a,b){
+ const aa=mode==="exposure"?E.WEIGHTS:E.OFFSETS,bb=mode==="exposure"?E.EFF:E.OFFSETS;
+ const max=Math.max(.001,...r.candidates.map(x=>x.max_relative_shortfall_pct));
+ const head=document.createElement("thead"),tr=document.createElement("tr");
+ const h=document.createElement("th");h.textContent=mode==="exposure"?"Base / E":"Down / Up";tr.append(h);
+ for(const x of bb){const th=document.createElement("th");th.textContent=x+(mode==="exposure"?"×":"%");tr.append(th);}head.append(tr);
+ const body=document.createElement("tbody");for(const x of aa){const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=x+"%";tr.append(th);
+ for(const y of bb){const c=r.candidates.find(v=>v.a===x&&v.b===y),td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent=fmt(c.max_relative_shortfall_pct,1);btn.title="Peak relative shortfall "+pct(c.max_relative_shortfall_pct);btn.setAttribute("aria-label",x+" percent, "+y+(mode==="exposure"?" times efficiency":" percent upper offset")+", shortfall "+pct(c.max_relative_shortfall_pct));btn.setAttribute("aria-pressed",String(x===a&&y===b));
+ const f=c.max_relative_shortfall_pct/max;btn.style.backgroundColor="rgb("+Math.round(227-30*f)+","+Math.round(242-130*f)+","+Math.round(241-155*f)+")";btn.addEventListener("click",()=>{if(mode==="exposure"){$("weight").value=x;$("eff").value=y;}else{$("down").value=x;$("up").value=y;}render();});td.append(btn);tr.append(td);}
+ body.append(tr);}
+ $("heat").replaceChildren(head,body);
+}
+function render(){
+ try{
+ const rows=DATA[$("scenario").value].rows,C=Number($("capital").value),mode=$("mode").value,ex=mode==="exposure",a=Number($(ex?"weight":"down").value),b=Number($(ex?"eff":"up").value),split=Number($("split").value);
+ for(const id of ["exposure-a","exposure-b"])$(id).hidden=!ex;
+ for(const id of ["offset-a","offset-b"])$(id).hidden=ex;
+ text("weight-value",$("weight").value+"%");text("split-value",split);
+ const r=E.review(rows,C,mode,a,b,split),cal=r.calibration,later=r.manual_later;
+ $("results").hidden=false;$("status").classList.remove("error");
+ text("range-text","Entry "+fmt(cal.entry_price,4)+" • "+fmt(cal.lower,4)+"–"+fmt(cal.upper,4)+" • initial base "+pct(cal.initial_base_weight_pct));
+ text("status","Synthetic replay: "+split+" calibration closes; "+r.later_closes+" strictly later closes. Manual later replay starts at the shared boundary.");
+ text("lp",money(cal.terminal_lp_value_quote));text("hold",money(cal.terminal_hold_value_quote));text("short",pct(cal.max_relative_shortfall_pct));text("dd",pct(cal.max_close_drawdown_pct));text("actual-eff",fmt(cal.entry_liquidity_efficiency)+"×");
+ text("cal-count",split+" closes");text("later-count",r.later_closes+" later closes");
+ $("chart-train").innerHTML=chart(cal);$("chart-later").innerHTML=chart(later);
+ text("train-note","Fee hurdle at last close: "+money(cal.terminal_fee_hurdle_quote)+" quote units; "+cal.outside_or_boundary_closes+" / "+cal.intervals+" outside or boundary closes.");
+ text("later-note","New entry at "+fmt(later.entry_price,4)+"; bounds "+fmt(later.lower,4)+"–"+fmt(later.upper,4)+". Exploratory manual replay, not an out-of-sample selected rule.");
+ text("grid-count",r.candidates.length+" candidates");
+ text("grid-desc",ex?"Rows are base exposure; columns are efficiency. Compare efficiencies within the same row. The manual slider also supports exposures between grid rows.":"Rows are lower offsets; columns are upper offsets. Starting base exposure differs across this grid.");
+ makeHeat(r,mode,a,b);
+ const group=ex?E.EFF.map(v=>E.run(rows.slice(0,split),C,mode,a,v)):r.candidates;
+ text("front-count",r.front.length+" non-dominated / "+group.length);
+ text("front-desc",ex?"Fixed "+a+"% base exposure. Teal points are non-dominated; gray points are other candidates.":"Different initial holdings across candidates; this geometry comparison is not an exposure-controlled ranking.");
+ $("pareto-chart").innerHTML=scatter(r.front,group);
+ text("chosen",ex?fmt(r.chosen.b,0)+"×":r.chosen.a+"% / "+r.chosen.b+"%");
+ text("chosen-detail",ex?"At "+a+"% initial base exposure":"Down / up offsets (different exposure possible)");
+ text("rule-later",pct(r.holdout.max_relative_shortfall_pct));text("rule-dd","Later drawdown "+pct(r.holdout.max_close_drawdown_pct));
+ const metrics=[["Peak shortfall","max_relative_shortfall_pct",pct],["Max close drawdown","max_close_drawdown_pct",pct],["Terminal fee hurdle","terminal_fee_hurdle_quote",money],["Terminal LP value","terminal_lp_value_quote",money],["Matched holdings","terminal_hold_value_quote",money]];
+ $("rule-table").querySelector("tbody").innerHTML=metrics.map(([n,k,f])=>"<tr><th scope='row'>"+n+"</th><td>"+f(r.chosen[k])+"</td><td>"+f(r.holdout[k])+"</td></tr>").join("");
+ }catch(e){$("results").hidden=true;$("status").classList.add("error");text("status","Check inputs: "+e.message);}
+}
+for(const id of ["scenario","capital","mode","split","weight","eff","down","up"])$(id).addEventListener("input",render);
+$("reset").addEventListener("click",()=>{for(const [id,value] of Object.entries({scenario:"original",capital:10000,mode:"exposure",split:12,weight:50,eff:10,down:10,up:10}))$(id).value=value;render();});
+render();
+</script></body></html>
