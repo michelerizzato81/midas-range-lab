@@ -5,6 +5,8 @@ RangeLab is a distinct Trading & Financial Markets research tool for exploring t
 
 ## v0.3 — supplemental risk surface and reproducibility review (9 December 2026)
 
+**[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581724463763948)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
+
 This additive research extension preserves the v0.2 simulator and the original demo. It introduces two parameterizations: a grid of 289 lower/upper offsets and a 99-point exposure-controlled grid. At fixed initial base-value exposure, the passive benchmark holdings are identical across efficiency levels. The chronological holdout reopens the preselected relative rule at the calibration anchor; it is not a continuation of an existing absolute range.
 
 - [Exposure-controlled risk surface (synthetic)](https://michelerizzato81.github.io/midas-range-lab/docs/risk-surface.html)
