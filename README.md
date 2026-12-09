@@ -3,6 +3,25 @@ Review candidate v0.2 — 7 December 2026.
 
 RangeLab is a distinct Trading & Financial Markets research tool for exploring the mark-to-market risk of hypothetical, fixed concentrated-liquidity ranges on Solana. It compares model LP value with a passive benchmark formed from exactly the same initial base and quote holdings. It is not a DEX execution engine, an actual position reconstruction or a recommendation about which range to choose.
 
+## v0.3 — supplemental risk surface and reproducibility review (9 December 2026)
+
+This additive research extension preserves the v0.2 simulator and the original demo. It introduces two parameterizations: a grid of 289 lower/upper offsets and a 99-point exposure-controlled grid. At fixed initial base-value exposure, the passive benchmark holdings are identical across efficiency levels. The chronological holdout reopens the preselected relative rule at the calibration anchor; it is not a continuation of an existing absolute range.
+
+- [Exposure-controlled risk surface (synthetic)](https://michelerizzato81.github.io/midas-range-lab/docs/risk-surface.html)
+- [Method and limitations](EXPERIMENTAL_REVIEW.md)
+- [Independent numerical validation](VALIDATION_ADDENDUM.md) · [machine-readable report](INDEPENDENT_VALIDATION.json)
+
+Run from a clean checkout, Python 3 standard library:
+
+```sh
+python3 -m unittest discover -v
+python3 risk_surface.py --demo
+python3 exposure_surface.py --demo
+python3 independent_validation.py
+```
+
+Recorded on 9 December: 75 tests passed (51 original plus 24 new). The independent synthetic oracle checked 7,760 evaluations across ten price paths, two capital values and both geometries, yielding 87,340 scalar agreements. Maximum reported-metric absolute error was below 5e-9 in the respective units. These are evaluation counts, not distinct strategies; the two geometries may overlap. The new validation is synthetic, not a claim of market performance, earned fees, actual LP reconstruction or investment advice. The separate v0.2 live authenticated CoinGecko/Solana integration evidence remains applicable only to its recorded run.
+
 ## Public demonstration
 
 - [Interactive synthetic demo](https://michelerizzato81.github.io/midas-range-lab/docs/)

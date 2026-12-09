@@ -1,0 +1,96 @@
+{
+  "version": "0.3-experimental",
+  "mode": "synthetic",
+  "seed": 20261209,
+  "oracle": "exact rational tangent gap / 90-digit independent normalized geometry",
+  "source_sha256": {
+    "range_lab.py": "bf35ce0658d9a2f08ea38765c5ed4844b866b4c2982f4ecac71519d0cc9eec4f",
+    "risk_surface.py": "588ad313735f00ce976f92b60a65dbca74f31563789bab5c68cec6cc0064b6b3",
+    "exposure_surface.py": "31d094c0f87f7e290e7623392713c092a3b1974af691eb6cd42f9751fc61a628",
+    "independent_validation.py": "6089b31f4ee0552841fe6206c3db322cedc8ce396e8df67138a335a19391e889"
+  },
+  "scenario_count": 10,
+  "capital_scenarios": [
+    "10000",
+    "1234.56"
+  ],
+  "candidate_evaluations": 7760,
+  "evaluations_by_geometry": {
+    "offset_geometry": 5780,
+    "exact_rational_exposure": 1980
+  },
+  "scalar_checks_passed": 87340,
+  "maximum_absolute_report_metric_error": "4.99957939281834733746255247088123671922305144854179449082104185127560979882882896E-9",
+  "absolute_tolerance": "1.01E-8",
+  "maximum_errors_by_field": {
+    "actual_base_weight_pct": "0",
+    "entry_liquidity_efficiency": "4.99957939281834733746255247088123671922305144854179449082104185127560979882882896E-9",
+    "initial_base_units": "4.56E-9",
+    "initial_base_weight_pct": "4.9992849334645649238479809536161039796482762910333707421524420520956711174333348E-9",
+    "initial_quote_units": "0",
+    "lower": "1.1111111111111111111111111111111111111111111111111111111E-27",
+    "max_close_drawdown_pct": "4.9991554773070543717912109118182240859401867018224671155000947646114288726377334E-9",
+    "max_relative_shortfall_pct": "4.9969897652016857314870559903672486453943407585791691751956652618904274533413606E-9",
+    "terminal_fee_hurdle_quote": "4.996258365067672725347410728102391230297527096988077469534850563244242159570932E-9",
+    "terminal_hold_value_quote": "4.99903934315406473537037790566427625904769191054633337820739188654605813536166E-9",
+    "terminal_lp_value_quote": "4.9975263160551969915815365208238723048942863226544024536934648696318518732956E-9",
+    "upper": "1.111111111111111111111111111111111111111111111111111111E-26"
+  },
+  "scenarios": [
+    {
+      "scenario": "constant",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "rally",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "decline",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "oscillation",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "round_trip",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "crash_gap",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "boundary",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "seeded",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "small_price",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    },
+    {
+      "scenario": "large_price",
+      "completed_closes": 18,
+      "scalar_checks": 8734
+    }
+  ],
+  "limitations": [
+    "Synthetic deterministic price scenarios; no market data or live performance claim.",
+    "Case count is evaluation count, not distinct strategies.",
+    "No fee revenue or trading recommendation. Analytical oracle is derived independently within the same ideal continuous CL model."
+  ]
+}
